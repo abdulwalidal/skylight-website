@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f8f2">
+  <meta name="description" content="Meet Skylight, a small desktop to-do widget for Windows and Linux. Try the interactive sky and explore the project.">
+  <title>Skylight — A little sky for your day</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#top"><i class="sunmark" aria-hidden="true"></i>Skylight</a><nav aria-label="Main navigation"><a href="#weather">How it works</a><a href="#development">Development</a><a class="gitlink" href="https://github.com/abdulwalidal/skylight">GitHub</a></nav></header>
+<main id="top">
+<section class="intro">
+  <div class="pitch">
+    <p class="eyebrow"><span class="line"></span> Desktop to-do widget</p>
+    <h1>A little sky<br>for <em>your day.</em></h1>
+    <p class="lede">A quiet window into your to-do list. Each open task brings a cloud. Check one off and watch the sky clear.</p>
+    <div class="actions"><a class="button dark" href="#demo" id="try">Try the widget</a><a class="textlink" href="https://github.com/abdulwalidal/skylight">Explore the source</a></div>
+    <p class="platforms">In development for Windows &amp; Linux</p>
+  </div>
+  <div class="preview" id="demo">
+    <div class="frame">
+      <div class="scene"><canvas aria-hidden="true" id="sky"></canvas><div class="scene-label"><span class="scene-dot"></span> Interactive preview</div><span class="sky-name" id="sky-name">Morning</span></div>
+      <div class="task-head"><h2>Today</h2><span id="count" aria-live="polite">3 tasks left</span></div>
+      <div id="tasks"></div>
+    </div>
+    <div class="preview-controls"><div class="phases" role="group" aria-label="Preview time of day"><button data-phase="morning" aria-pressed="true">Morning</button><button data-phase="sunset" aria-pressed="false">Sunset</button><button data-phase="night" aria-pressed="false">Night</button></div><button class="reset" id="reset">Reset</button></div>
+  </div>
+</section>
+<section id="weather" class="weather"><p class="eyebrow"><span class="line"></span> The forecast</p><h2>Read your list in the sky.</h2>
+<div class="states">
+<article><div class="glyph clouds" aria-hidden="true"><i></i><i></i></div><h3>Open tasks gather clouds.</h3><p>Each cloud stands for something on your list. Complete a task in the preview to send its cloud drifting away.</p></article>
+<article><div class="glyph drizzle" aria-hidden="true"><i></i><b></b></div><h3>Overdue tasks bring rain.</h3><p>Two overdue tasks start a soft drizzle. Finishing either one lets the rain ease off.</p><button class="textlink" id="rain">Try a rainy sky</button></article>
+<article><div class="glyph clear" aria-hidden="true"><i class="sunmark"></i></div><h3>All done, clear skies.</h3><p>Finish the last task and the remaining haze lifts. Switch from morning to night to see the landscape in a different light.</p></article>
+</div></section>
+<section id="development" class="develop"><div><p class="eyebrow"><span class="line"></span> Development</p><h2>From preview to desktop.</h2></div><div><p>The desktop shell already runs with a draggable window and tray controls. Local task storage and the animated landscape are on the roadmap.</p><a class="textlink" href="https://github.com/abdulwalidal/skylight/issues">Follow the build on GitHub</a></div></section>
+</main>
+<footer><span class="brand"><i class="sunmark" aria-hidden="true"></i>Skylight</span><a href="https://github.com/abdulwalidal/skylight-website">Website source</a></footer>
+</body></html>
