@@ -4,3 +4,30 @@
 @media(max-width:800px){.intro{grid-template-columns:1fr 1fr;gap:24px}.actions{flex-wrap:wrap;gap:12px}.pitch h1{font-size:3.6rem}.scene{height:200px}}
 @media(max-width:680px){.bar{min-height:65px}.bar .brand{font-size:1.65rem}.bar nav{gap:12px}.bar nav a{font-size:.85rem}.bar nav a:nth-child(2){display:none}.gitlink{padding:6px 13px}.intro,.develop{grid-template-columns:1fr}.intro{padding:40px 0;gap:28px}.pitch h1{font-size:clamp(3.7rem,13vw,5.5rem);margin:17px 0}.scene{height:clamp(190px,52vw,280px)}.states{grid-template-columns:1fr;gap:23px}.states article{padding-left:54px;position:relative}.glyph{position:absolute;left:0;top:29px}.weather,.develop{padding:32px 0}.develop{gap:16px}.phases button{padding:7px 11px}.actions{gap:18px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Terrain is painted once. Weather moves on independent compositor layers. */
+.weather-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.task-cloud { position:absolute; left:4%; top:10%; width:22%; height:16%; opacity:.78; transition:transform 850ms ease-out, opacity 700ms; }
+.task-cloud:nth-child(2) { left:35%; top:17%; width:17%; height:13%; }
+.task-cloud:nth-child(3) { left:74%; top:7%; width:19%; height:14%; }
+.task-cloud::before {
+  content:''; display:block; width:100%; height:100%; background:#fff3d8;
+  mask:url(assets/cloud.png) center / 100% 100% no-repeat;
+  -webkit-mask:url(assets/cloud.png) center / 100% 100% no-repeat;
+  animation:cloud-drift 12s ease-in-out infinite alternate;
+}
+.task-cloud:nth-child(2)::before { animation-delay:-7s; }
+.task-cloud:nth-child(3)::before { animation-delay:-3s; }
+.task-cloud.complete { transform:translateX(65%); opacity:0; }
+.scene[data-phase=night] .task-cloud::before { background:#8893aa; }
+.scene.raining .task-cloud::before { background:#8d9ea5; }
+.rain-layer { display:none; position:absolute; inset:-97px -89px 0; background:#40515c29 url(assets/rain.png) repeat; }
+.raining .rain-layer { display:block; animation:drizzle 1.15s linear infinite; }
+.scene.paused .task-cloud::before,.scene.paused .rain-layer { animation-play-state:paused; }
+.scene-label,.sky-name { z-index:1; }
+@keyframes cloud-drift { to { transform:translateX(7%); } }
+@keyframes drizzle { to { transform:translateY(97px); } }
+@media(prefers-reduced-motion:reduce) {
+  .task-cloud { transition:none; }
+  .task-cloud::before,.raining .rain-layer { animation:none; }
+}

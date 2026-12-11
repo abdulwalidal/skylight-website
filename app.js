@@ -1,4 +1,4 @@
-import { paint } from './landscape.js';
+import { paint } from './landscape.js?v=2';
 
 // Keep section links on the current document when assets use a directory base.
 for (const link of document.querySelectorAll('a[href^="#"]')) {
@@ -10,39 +10,17 @@ const canvas = document.querySelector('#sky');
 const tasks = document.querySelector('#tasks');
 const inputs = [];
 const dueLabels = [];
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const amounts = [1,1,1];
+const scene = document.querySelector('.scene');
+const clouds = scene.querySelectorAll('.task-cloud');
 let phase = 'morning';
 let overdue = false;
-let clock = 0;
-let visible = true;
-let handle = 0;
-let last = 0;
-
-function renderFrame(time) {
-  handle = 0;
-  const interval = Math.min((time-last)/1000,.1);
-  if (time-last >= 45 || motion.matches) {
-    last = time;
-    if (!motion.matches) clock += interval;
-    for (const [i,input] of inputs.entries()) {
-      const target = input.checked ? 0 : 1;
-      amounts[i] += (target-amounts[i]) * (motion.matches ? 1 : Math.min(1,interval*5));
-    }
-    paint(canvas,{phase, clouds:amounts, rain:overdue && inputs.slice(0,2).every(input=>!input.checked), clock});
-  }
-  if(visible && !document.hidden && !motion.matches) requestDraw();
-}
-
-function requestDraw() {
-  if(!handle) handle = requestAnimationFrame(renderFrame);
-}
 
 function update() {
   const left = inputs.filter(input=>!input.checked).length;
   document.querySelector('#count').textContent = left ? left+' task'+(left===1?'':'s')+' left' : 'All clear';
   dueLabels.forEach((label,i)=>label.hidden = !(overdue && i<2 && !inputs[i].checked));
-  requestDraw();
+  clouds.forEach((cloud, i) => cloud.classList.toggle('complete', inputs[i].checked));
+  scene.classList.toggle('raining', overdue && inputs.slice(0, 2).every(input => !input.checked));
 }
 
 titles.forEach(title=>{
@@ -64,10 +42,12 @@ titles.forEach(title=>{
 });
 
 function setPhase(name) {
+  const changed = phase !== name;
   phase=name;
+  scene.dataset.phase = name;
   document.querySelector('#sky-name').textContent=name[0].toUpperCase()+name.slice(1);
   document.querySelectorAll('[data-phase]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.phase===name)));
-  requestDraw();
+  if (changed) paint(canvas, phase);
 }
 
 document.querySelectorAll('[data-phase]').forEach(button=>button.addEventListener('click',()=>setPhase(button.dataset.phase)));
@@ -88,13 +68,24 @@ document.querySelector('#reset').addEventListener('click',()=>{
   setPhase('morning');
   update();
 });
-new ResizeObserver(()=>{
-  const scale=Math.min(devicePixelRatio,2);
-  canvas.width=Math.round(canvas.clientWidth*scale);
-  canvas.height=Math.round(canvas.clientHeight*scale);
-  requestDraw();
+new ResizeObserver(() => {
+  const scale = Math.min(devicePixelRatio, 2);
+  const width = Math.round(canvas.clientWidth * scale);
+  const height = Math.round(canvas.clientHeight * scale);
+  if (width === canvas.width && height === canvas.height) return;
+  canvas.width = width;
+  canvas.height = height;
+  paint(canvas, phase);
 }).observe(canvas);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)requestDraw();}).observe(canvas);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestDraw();});
-motion.addEventListener('change',requestDraw);
+
+let inView = true;
+function syncMotion() {
+  scene.classList.toggle('paused', document.hidden || !inView);
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  syncMotion();
+}).observe(scene);
+document.addEventListener('visibilitychange', syncMotion);
+paint(canvas, phase);
 update();

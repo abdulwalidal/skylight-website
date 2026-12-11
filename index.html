@@ -15,8 +15,8 @@
   <meta name="description" content="Meet Skylight, a small desktop to-do widget for Windows and Linux. Try the interactive sky and explore the project.">
   <title>Skylight — A little sky for your day</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <header class="bar"><a class="brand" href="#top"><i class="sunmark" aria-hidden="true"></i>Skylight</a><nav aria-label="Main navigation"><a href="#weather">How it works</a><a href="#development">Development</a><a class="gitlink" href="https://github.com/abdulwalidal/skylight">GitHub</a></nav></header>
@@ -31,7 +31,11 @@
   </div>
   <div class="preview" id="demo">
     <div class="frame">
-      <div class="scene"><canvas aria-hidden="true" id="sky"></canvas><div class="scene-label"><span class="scene-dot"></span> Interactive preview</div><span class="sky-name" id="sky-name">Morning</span></div>
+      <div class="scene"><canvas aria-hidden="true" id="sky"></canvas>
+        <div class="weather-layer" aria-hidden="true">
+          <i class="task-cloud"></i><i class="task-cloud"></i><i class="task-cloud"></i>
+          <div class="rain-layer"></div>
+        </div><div class="scene-label"><span class="scene-dot"></span> Interactive preview</div><span class="sky-name" id="sky-name">Morning</span></div>
       <div class="task-head"><h2>Today</h2><span id="count" aria-live="polite">3 tasks left</span></div>
       <div id="tasks"></div>
     </div>

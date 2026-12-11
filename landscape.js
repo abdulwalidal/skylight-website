@@ -10,7 +10,7 @@ function noise(i) {
   return value - Math.floor(value);
 }
 
-export function paint(canvas, { phase, clouds, rain, clock }) {
+export function paint(canvas, phase) {
   const ctx = canvas.getContext('2d');
   const { width, height } = canvas;
   if (!ctx || !width || !height) return;
@@ -38,19 +38,6 @@ export function paint(canvas, { phase, clouds, rain, clock }) {
   glow.addColorStop(0,c[3]+'b0'); glow.addColorStop(1,c[3]+'00');
   oval(sunX,sunY,92,92,glow); oval(sunX,sunY,phase==='night'?18:29,phase==='night'?18:29,c[3]);
 
-  clouds.forEach((amount,i) => {
-    if (amount < .005) return;
-    ctx.save(); ctx.globalAlpha = amount*.76;
-    const x=[110,364,660][i]+Math.sin(clock*.06+i)*8+(1-amount)*110;
-    const y=[79,114,68][i]; const scale=[1,.73,.87][i];
-    ctx.translate(x,y); ctx.scale(scale,scale);
-    const cloud=rain?'#8d9ea5':phase==='night'?'#8893aa':'#fff3d8';
-    ctx.beginPath(); ctx.moveTo(-76,4);
-    ctx.bezierCurveTo(-74,-3,-57,-4,-46,-5);ctx.bezierCurveTo(-43,-18,-29,-15,-24,-15);
-    ctx.bezierCurveTo(-14,-45,18,-39,26,-19);ctx.bezierCurveTo(41,-23,48,-11,49,-8);
-    ctx.bezierCurveTo(76,-10,88,1,91,5);ctx.bezierCurveTo(56,10,-19,13,-76,4);
-    ctx.fillStyle=cloud;ctx.fill();ctx.restore();
-  });
   // Alpine ridges, snowfields and the valley that opens onto the lake.
   fill([[0,155],[80,183],[146,154],[205,172],[279,121],[315,147],[373,96],[411,145],[440,133],[487,176],[551,139],[598,169],[672,121],[720,150],[800,117],[800,300],[0,300]],c[4]);
   fill([[305,155],[373,96],[402,133],[385,124],[378,130],[370,112],[356,132],[353,125]],'#f4e7d5a3');
@@ -79,9 +66,4 @@ export function paint(canvas, { phase, clouds, rain, clock }) {
   fill([[800,287],[759,299],[714,330],[654,345],[598,366],[543,390],[800,390]],c[8]);
   for(let i=0;i<26;i++){const x=600+i*9;pine(x,373-(x-600)*.37,13+(x-600)*.33+noise(i)*32,4+noise(i)*6,c[8]);}
   pine(760,326,113,17,c[8]);pine(32,354,78,14,c[8]);
-  if(rain){
-    ctx.fillStyle='#40515c29';ctx.fillRect(0,0,800,390);ctx.strokeStyle='#e9eef291';ctx.lineWidth=1.4;ctx.beginPath();
-    for(let i=0;i<85;i++){const y=(noise(i+11)*430+clock*160)%430-20,x=noise(i+300)*820-y*.08;ctx.moveTo(x,y);ctx.lineTo(x-3,y+9);}
-    ctx.stroke();
-  }
 }
