@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // The studio serves this page at a directory URL with an optional trailing slash.
+    if (location.pathname === '/skylight') {
+      const base = document.createElement('base');
+      base.href = '/skylight/';
+      document.head.append(base);
+    }
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9f8f2">
   <meta name="description" content="Meet Skylight, a small desktop to-do widget for Windows and Linux. Try the interactive sky and explore the project.">

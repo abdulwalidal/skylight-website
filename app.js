@@ -1,5 +1,10 @@
 import { paint } from './landscape.js';
 
+// Keep section links on the current document when assets use a directory base.
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.href = location.pathname + location.search + link.getAttribute('href');
+}
+
 const titles = ['Water the plants', 'Read a chapter', 'Take an evening walk'];
 const canvas = document.querySelector('#sky');
 const tasks = document.querySelector('#tasks');
